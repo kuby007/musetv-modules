@@ -446,13 +446,13 @@
       "name": "磁力播放",
       "author": "MuseTV",
       "desc": "BitTorrent 边下边播插件（纯 so，应用内解压，免系统安装）：安装后详情页磁力集自动展开种子内文件列表，点集即边下边播、可拖动已下载区间。MuseTV 自写外壳（与 MPV 模块同仓 kuby007/mpv-module），dm_init 幂等、停止只停会话可重开，连续播放稳定。引擎 anacrolix/torrent v1.53.3（MPL-2.0），支持 arm64-v8a / armeabi-v7a。",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "type": "import",
       "category": "env",
-      "url": "https://github.com/kuby007/mpv-module/releases/download/magnet-v1.1.0/magnet-1.1.0.zip",
-      "size": 11087980,
-      "md5": "363a7b1aedcf6debe8b5c242fa5f5e01",
-      "changelog": "1.1.0：MuseTV 自打包。dm_init 幂等、dm_stop/dm_dispose 只停会话不关引擎，停后可直接再播/重 init，根治旧包只生效一次与二次 init 崩溃；导出函数 panic 兜底不崩宿主；同会话同文件流地址稳定切核续播。",
+      "url": "https://github.com/kuby007/mpv-module/releases/download/magnet-v1.1.1/magnet-1.1.1.zip",
+      "size": 11092250,
+      "md5": "6da022a2235573b34116b80ce7bff314",
+      "changelog": "1.1.1：离线下载全文件预读并行抓片（dl 标记，播放仍窗口预读 32MB）；补公共 tracker 与磁力自带合并，冷门种找 peer 更快；单种连接上限放宽；起播头尾双预热，大文件首片/尾索引不等整片。",
       "tags": [
         "磁力",
         "播放"
@@ -465,7 +465,7 @@
         "arm64-v8a",
         "armeabi-v7a"
       ],
-      "sha256": "6e8416fc707336302db7cfbf9b47f26095d83cb77be61a2c32aa801e959eedc2"
+      "sha256": "c0a7485515019586f39cebb94d6ef7d82d69d7712994b5a0893efe39685693d4"
     },
     {
       "id": "ffmpeg",
