@@ -1,0 +1,1285 @@
+{
+  "name": "MuseTV 模块市场",
+  "desc": "实验室与插件模块默认市场（转存镜像）",
+  "updatedAt": "2026-12-23",
+  "plugins": [
+    {
+      "id": "mediaProxy",
+      "name": "媒体代理服务",
+      "author": "hjdhnx",
+      "desc": "Go 媒体代理服务（leader-follower 流式分段引擎，秒级起播，支持 Range/拖动）。以子进程方式运行，配置启动参数与环境变量后由宿主拉起。",
+      "version": "1.2.2",
+      "type": "import",
+      "size": 2034189,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/mediaProxy-1.2.2.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.2.2：单平台拆包——本条目改为只面向 Android，包内仅含 Android 二进制（与 1.2.1 完全相同，同源同 md5），瘦身约 2.4MB；Windows 用户请安装新条目「媒体代理服务（Windows）」（mediaProxy-win）。已装 1.2.1 的 Android 用户常规更新即可，二进制与行为零变化。",
+      "md5": "cd20bd32fb9e7b2c41cb6a82872fce7d",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "sha256": "5aab8865306e27b3503c6495ed04325857f043ced7eb91161b002bfc4602a729"
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js 运行时",
+      "author": "hjdhnx",
+      "desc": "Node.js 24 运行时（arm64 静态链接）。本身不启动服务，作为运行时供「服务」页引用：可同时拉起多个服务实例（如 drpy-node 源服务）。",
+      "version": "1.0.0",
+      "type": "import",
+      "size": 22352394,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/nodejs-1.0.0.zip",
+      "icon": "icons/nodejs.png",
+      "tags": [
+        "运行时",
+        "服务"
+      ],
+      "md5": "8eb71041327f883355a99e5c4a791388",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "sha256": "9784c1bd3fe9bd3eaa723788c346f65ea5b9b35b897bd780f9041f712287ac1e"
+    },
+    {
+      "id": "nodejs-arm32",
+      "name": "Node.js 运行时（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "Node.js 24 运行时的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视使用——本身不启动服务，作为运行时供「服务」页引用（drpyS 源服务等）。与 64 位线同版本 v24.12.0，落盘目录与 64 位包同名（nodejs），服务引用零改动；64 位设备请装「Node.js 运行时」。",
+      "version": "1.0.0",
+      "type": "import",
+      "size": 30909747,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/nodejs-arm32-1.0.0.zip",
+      "icon": "icons/nodejs.png",
+      "tags": [
+        "运行时",
+        "服务"
+      ],
+      "md5": "15858ed3a3ad52ac61403f77d66e66f7",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.1.11",
+      "category": "env",
+      "sha256": "8aff4112534d00dc43a8f5441acd62b7eb0e9c912d05993605f02e07d6921b87"
+    },
+    {
+      "id": "proot",
+      "name": "Linux 沙盒运行时（PRoot）",
+      "author": "hjdhnx",
+      "desc": "Termux PRoot 5.1.107.92（arm64 四件套，免 root 用户态 Linux 沙盒）。安装后到「实验室 → Linux 沙盒」安装 Alpine/Ubuntu 完整环境，沙盒内自由装服务（apk add nodejs ffmpeg…）并注册为常驻服务。需本体 ≥ 0.9.10；仅 Android arm64 真机（部分模拟器内核禁 ptrace 不适用）。",
+      "version": "1.0.0",
+      "type": "import",
+      "size": 130666,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/proot-1.0.0.zip",
+      "icon": "icons/proot.png",
+      "tags": [
+        "运行时",
+        "沙盒"
+      ],
+      "changelog": "首发：Termux 官方池 pinned 二进制 proot 5.1.107.92（GPL-2.0+，以独立进程执行无许可传染），四件套 libproot_exec/loader + libtalloc/libandroid-shmem；配套本体实验室·Linux 沙盒模块（环境安装器/快速命令/服务注册）。",
+      "md5": "a1703e6d818c87f52bbfa2bd1907c9cc",
+      "platforms": [
+        "android"
+      ],
+      "minApp": "0.9.10",
+      "category": "env",
+      "sha256": "9c67e63fe827eaddee099cb75104a03331eeb2edbd7f9e73be4e4059ac77d11e"
+    },
+    {
+      "id": "php",
+      "name": "PHP 运行时",
+      "author": "hjdhnx",
+      "desc": "PHP 7 运行时（Android arm64 静态单文件，无动态库依赖）+ t4_demo 站点源种子（T4-PHP 预置导入时释放到 sdcard/dsplayer/server/php/t4_demo，docroot 指 sdcard 可加改源）。供「服务」页引用：drpys 的 php 桥（PHP_PATH）与 T4-PHP 站点服务均引用此包。1.3.2 起 t4_demo BaseSpider 内置源代理能力（getProxyUrl()/localProxy），php 源写法与其他引擎统一。覆盖安装替换旧 PHP 8 包，二者不共存。",
+      "version": "1.3.2",
+      "type": "import",
+      "size": 9733361,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/php-1.3.2.zip",
+      "icon": "icons/php.png",
+      "tags": [
+        "运行时",
+        "服务"
+      ],
+      "md5": "92a4157b9418a4bdf1c5e7bad2c3306b",
+      "changelog": "v1.3.2：t4_demo BaseSpider 代理统一——getProxyUrl() 拿本源代理基址（php -S 通道自感知自身脚本端点 ?do=proxy&，drpyS 桥通道接服务层注入）+ localProxy($params) 钩子与 do=proxy 分发（五元组契约直出，空图透明 GIF 兜底写法见壳内代理指南）。php 源代理写法从此与其他引擎统一。已装旧版的用户：服务页「示例」重释放 t4_demo 壳文件后重启 T4-PHP 服务生效（自身已改过的 lib/spider.php 不覆盖，需手工合并）。",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "sha256": "4d15a96bbbdfada35d3b87f99d4cc9cac919c2bd2184967eee34ae4b25693468"
+    },
+    {
+      "id": "python",
+      "name": "Python 运行时",
+      "author": "hjdhnx",
+      "desc": "Python 3.12 运行时（musl 链接，Android arm64 独立进程）：插件卡「依赖管理」支持 pip 安装/卸载，musllinux wheel 的 C 扩展包（lxml/numpy 等）可直接安装免编译；爬虫一键装九件套。「服务」页添加 Python T4 服务（Flask 或任意 pip 可装框架，fastapi 依赖 Rust 扩展无 musl wheel 不可用）。内置 DNS shim（毫秒级直连解析）、CA 证书与可写目录适配。示例源 examples/t4_demo.py。与「Python 爬虫引擎」APK 插件（id: py）互补：本包跑独立进程 HTTP 服务，APK 包做进程内爬虫源。",
+      "version": "1.0.3",
+      "type": "import",
+      "size": 23385608,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/python-1.0.3.zip",
+      "icon": "icons/python.png",
+      "tags": [
+        "运行时",
+        "服务"
+      ],
+      "md5": "40088e25287afff72f59d08e14ff0044",
+      "changelog": "v1.0.5：修复 1.0.4 的硬解实况误显示——IJK 实际硬解成功但面板显示软解（IjkMediaInfo.mVideoDecoder 硬解值为 \"MediaCodec\" 首字母大写，判等大小写不敏感归一 + 首帧渲染时点复核上报）；同时需新宿主包（宿主侧同步修复）。v1.0.4：解码器实况上报。v1.0.3：硬解根修 + bytevc2 软解。",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "sha256": "56fa8798f614d5933c4fb02d5310210f7510e01cc93741fd991e4dbd0fd2c22f"
+    },
+    {
+      "id": "mpv",
+      "name": "MPV 播放内核",
+      "author": "hjdhnx",
+      "desc": "提供全功能 MPV 内核（v1.2.6）：新增 DASH（MPD）原生播放支持、PGS 图形字幕、超分 shader、截图、广协议支持。导入后以应用内组件形态生效，可在「插件」页切换播放内核。",
+      "version": "1.0.5",
+      "type": "import",
+      "size": 16734271,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/mpv-1.0.5.apk",
+      "icon": "icons/mpv.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "48b34f3a90ae0c406d6f1e1511ec9f27",
+      "category": "env",
+      "changelog": "1.0.5 换 2026-11-19 libmpv 构建（开源仓 build-20261119-bc71e09）：补 PGS 图形字幕解码——蓝光原盘 hdmv_pgs_subtitle 字幕轨此前 MPV 下不出字（Exo 正常）；bv2C/DASH 等既有能力不变，libmpv 导出符号面未动。小米真机 mpv 内核起播回归通过。1.0.4 修复 1.0.3 的 bytevc2 私有 codec id 两雷：0x21002 撞官方 VNULL（连续枚举自动值）、desc 表按 id 升序 bsearch 下表尾插小值必失配——定稿 0x21004（ANULL 后空位）+ desc 表尾插入；真机 mpv 内核 Selected decoder: bytevc2 全片播放验证。1.0.3 首版接入 ByteVC2 软解。",
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "sha256": "a62e0e2185b14561446f9a1d128662c43d16c731eecb80ebc3d71e9615fc0d78"
+    },
+    {
+      "id": "mpv-arm32",
+      "name": "MPV 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "MPV 播放内核的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视使用；导入后以应用内组件形态生效，可在「插件」页切换播放内核。64 位设备请装「MPV 播放内核」。不含 DASH（MPD）与 bv2C 软解（32 位无相应解码库，MPD 自动回落 Exo 内核）。",
+      "version": "1.0.0",
+      "type": "import",
+      "size": 7220816,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/mpv-arm32-1.0.0.apk",
+      "icon": "icons/mpv.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "7027dd4911891b67c9445463bab41187",
+      "category": "env",
+      "changelog": "首版（arm32 补位包，版本独立线）：三件套 so 单源取 media_kit_libs_android_video 钉定的 libmpv-android-video-build 20260824 v7a 构建（mpv v0.41.0，与 64 位包 helper/event_loop 同源同字节；fork 的 bytevc2 版 v7a 硬链 32 位缺失的解码库故不可用）。需 DsPlayer 1.1.10+（插件中心 ABI 矩阵开放 v7a）。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.1.10",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "278ba9ea8715c2aad1f00ab1fe63612c4a646593bf5657cf01e3d1ccdbdd0ea0"
+    },
+    {
+      "id": "qjs",
+      "name": "QJS 爬虫引擎",
+      "author": "hjdhnx",
+      "desc": "本地 JS 爬虫源执行引擎（自研 QuickJS + C 扩展核心）：drpy2（type=3 的 .js 源与 sdcard spider/js 本地源）与 drpy3 新源（声明式/wasm 形态，sdcard spider/dr3）统一由本插件执行——drpy3 源不再需要单独的 fjs 插件。",
+      "version": "1.0.7",
+      "type": "import",
+      "size": 3137234,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/qjs-1.0.7.apk",
+      "icon": "icons/qjs.png",
+      "tags": [
+        "引擎"
+      ],
+      "md5": "00e3c7d274a6bd6a182209e8d25604f9",
+      "category": "env",
+      "changelog": "1.0.7：so 升级（qjs_ultra CI build-20261202-b56f358）——cheerio.load() 返回的 $ 补齐 .text() 方法（R21）。此前 `body&&Text` 特判会在原生层抛 not a function，靠 drpy3 的 JS 兜底绕行；现走原生实现，默认模板（tab_text/list_text 全是 body&&Text）的 CMS 源选集名不再依赖兜底路径，性能与一致性提升。ABI 零变化（67 导出逐条对齐，覆盖升级即得）。含 1.0.6 全部修复（timer 回调互锁 / cheerio 链式 UAF）。",
+      "abis": [
+        "arm64-v8a"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "sha256": "770445fb427e16ede4de7b7429bd3537270eeb05ac4db2c2f70ab37db3eebedd"
+    },
+    {
+      "id": "qjs-arm32",
+      "name": "QJS 爬虫引擎（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "本地 JS 爬虫源执行引擎的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视使用——drpy2 与 drpy3 源统一由本插件执行；64 位设备请装「QJS 爬虫引擎」。与 64 位包符号级 ABI 契约一致（67 导出全对齐），宿主侧含 NaN-boxing 值编组兼容。",
+      "version": "1.0.7",
+      "type": "import",
+      "size": 2733236,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/qjs-arm32-1.0.7.apk",
+      "icon": "icons/qjs.png",
+      "tags": [
+        "引擎"
+      ],
+      "md5": "04ed38ebac062937dcb848fb8d0c5be3",
+      "category": "env",
+      "changelog": "1.0.7（首次与主线同版本号）：so 取 qjs_ultra CI build-20261202-b56f358 的 armeabi-v7a 产物，与 64 位包同源同功能——补齐 cheerio.load() 的 .text()（R21）+ 1.0.6 线的 timer 回调互锁 / cheerio 链式 UAF 修复；ABI 67 导出逐条对齐。包内只含 v7a so。需 DsPlayer 0.9.10+（32 位壳架构门 + qjs 值编组位宽兼容）。此前的 1.0.0 是独立版本线首版（so 取 build-20261010-e2cfa2d），本次起两线版本号对齐便于识别。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "minApp": "0.9.10",
+      "sha256": "acb74177aa1ab7b9d22ad3b73e8385affd4e28768a7e0197b9cbfb1832dfcf11"
+    },
+    {
+      "id": "iptv-ccsh",
+      "name": "IPTV 直播源（CCSH 采集）",
+      "author": "CCSH/IPTV",
+      "desc": "CCSH/IPTV 仓库全自动采集的央卫视+地方台直播源（每日 04:00 更新，含台标）。数据来源：https://github.com/CCSH/IPTV （MIT）。安装后写入直播配置，切到直播页即生效；频道台标随 m3u tvg-logo 自动加载。直连不可达时包内已用 gh-proxy.com 代理地址，可在源管理编辑。",
+      "version": "1.1.0",
+      "type": "live",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/iptv-ccsh-1.1.0.json",
+      "size": 385,
+      "md5": "3d94c518d4797b07bfcb362d17dfe072",
+      "changelog": "v1.1.0：GitHub 加速代理失效修复——ghfast.top 节点已不可用，全量/精简/EPG 三处地址切换为 gh-proxy.com（与客户端默认代理一致）。已装用户在插件市场点更新即可；手动装过旧版的可在源管理自行替换地址。",
+      "tags": [
+        "直播",
+        "应用"
+      ],
+      "icon": "icons/iptv2.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "delisted": true,
+      "delistedNote": "直播源很卡，用户体验不好；推荐使用沙盒自建 ysp 直播服务（实验室 → Linux 沙盒）。下架标记仅隐藏市场展示，条目与安装包保留在本仓库，可随时恢复上架。",
+      "sha256": "a7a103f29b671c019d9dc4f360a31db03ab445a54fc27ab0b3529a6ba5956e2e"
+    },
+    {
+      "id": "lx-sync",
+      "name": "洛雪同步",
+      "author": "XCQ0607",
+      "desc": "洛雪音乐同步服务端 v2.2.1（来源 github.com/XCQ0607/lxserver releases）：歌单/歌词多端同步 + Web 控制台（浏览器访问 http://<设备IP>:9527/music/index.html ，默认管理密码 123456，配置文件在 server/node/lx-sync-data/config.js，可改端口/用户）。需安装 nodejs 运行时插件。本版为单文件 bundle 形态：依赖全部内联，node_modules 从 77MB 精简到 205KB（仅保留 ws 真身 + 两个原生包的占位实现）。数据目录已外置到 server/node/lx-sync-data（覆盖更新不丢，需本体支持服务包 env 声明）。已裁剪 public/music/bin 下 23MB 的 fpcalc 音频指纹二进制（服务端零引用）。音乐标签写入与图片缩略图两处原生能力在 Android 上降级为占位，同步核心不受影响。",
+      "version": "2.2.1",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/lx-sync-2.2.1.zip",
+      "size": 6997866,
+      "md5": "5c9c921c89aeec81a1f7d8bac6061acf",
+      "changelog": "v2.2.1：上游升到 2.2.1，并按 node-service-bundler skill 做 bundle 化重制（包体 25.29MB → 7.00MB，↓72%；node_modules 77MB → 205KB）。① 单文件 bundle：esbuild 把 index.js 的静态依赖图打成 server.bundle.cjs(5.85MB)，入口 index.js 改为 require bundle，启动方式不变；② 原生能力占位：music-tag-native(NAPI-RS) 与 sharp(libvips) 在 Android arm64 无预编译包，换成「调用即抛错」的占位实现——上游调用侧本就有 catch 降级（sharp 的注释明确写「生产镜像不装 sharp」），只有写标签/缩略图不可用；ws 保留真身（CJS 形状打入 bundle 会错位）；③ 裁掉 public/music/bin 下 5 平台 fpcalc（23MB，服务端源码零引用）；④ 数据目录外置：server.json 新增 env.DATA_PATH 指向 server/node/lx-sync-data，修掉此前数据落在 server/node/data（多服务包共用易撞车）的问题；⑤ 新增上游 2.2.1 的 opencc-js 简繁转换、Subsonic 独立端口(4050)、自定义源与下载队列持久化等能力。本地隔离目录实测：/api/status 401（鉴权正常）/ /music/index.html 200(718KB) / 数据落 DATA_PATH 且 workDir 内无 data。",
+      "tags": [
+        "服务",
+        "应用"
+      ],
+      "icon": "icons/lxmusic.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "4ee816e95645922f6198e02d6ffae3dcc37ffe8bb786daeaebf757e1f10d1c8d"
+    },
+    {
+      "id": "danmu-api",
+      "name": "弹幕 API 服务",
+      "author": "huangxd-",
+      "desc": "LogVar 弹幕 API 服务端 v1.0.2（来源 github.com/huangxd-/danmu_api commit a97dc44，2026-12-13）：兼容弹弹play 协议的弹幕聚合接口，直连爱优腾芒哔咪等平台取弹幕。本版为单文件 bundle 形态（零 node_modules，包体约 0.85MB）。安装后自动创建「弹幕 API」服务（需 nodejs 运行时插件），启动后在 设置→播放器 把弹幕接口改为 http://127.0.0.1:9321 即可自动匹配弹幕；浏览器访问 http://<设备IP>:9321 可搜索调试。另监听 5321 代理端口；配置热重载在 Android 上不可用。",
+      "version": "1.0.2",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/danmu-1.0.2.zip",
+      "size": 854855,
+      "md5": "0f44537a6ec7a1c84e3117cc77529abb",
+      "changelog": "v1.0.2：同步上游 66 commits（4c86579→a97dc44：红果 seriesId 搜索、埋堆堆空结果重试、跨季纠正/集号解析、5dm 与 lanerc 弹幕源、ASS 字幕格式输出、AI 退避等）+ 重新 bundle（rolldown minify 2.5MB，零 node_modules）；新增 @dan-uni/dan-any-ext-ass 2.2.3 依赖（postinstall 补丁）。",
+      "tags": [
+        "服务",
+        "应用"
+      ],
+      "icon": "icons/danmu.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "be9e2872dc67a7161b482549a32f63cca714cf13cdb9f127f001787395ef5d4b"
+    },
+    {
+      "id": "epg-tool",
+      "name": "EPG 节目单服务",
+      "author": "taksssss / DsPlayer",
+      "desc": "自建 EPG 节目单服务（来源 github.com/taksssss/iptv-tool 裁剪版，GPL-2.0 原许可随包）：抓取 51zmt 全量节目单入本地 SQLite，提供 DIYP/XMLTV 查询接口（兼容 TVBox 生态 /index.php?ch={name}&date={date} 形态）。安装后自动创建「EPG 节目单服务」（需先装 php 运行时插件）并自动启动，直播页 设置 → EPG 设置 选「本机自建服务」即接入；数据 6 小时自动刷新，首次请求触发后台抓取约 1 分钟出数据。本地缓存不依赖外部站点实时可用性，适合追求稳定 EPG 的用户。Linux 沙盒/iOS 暂不支持。",
+      "version": "1.0.0",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/epg-tool-1.0.0.zip",
+      "size": 1460325,
+      "md5": "2bf1438c427dcde9677e377b2df6e33b",
+      "changelog": "首个版本：iptv-tool epg/ 核心裁剪（20MB→1.4MB；裁管理页/tinyfilemanager/phpliteadmin/Parsedown，保留 index/public/update/scraper/proxy/check + opencc），新增 router.php 引导层（建表/短路由/数据新鲜度自愈替代 crond 常驻循环），预置 51zmt 数据源；当贝 MAX1 真机全链验收（安装→服务自启→首抓 97 频道→DIYP 查询 35 档/日→直播页 EPG 显示）。",
+      "tags": [
+        "服务",
+        "直播",
+        "EPG"
+      ],
+      "icon": "icons/epg-tool.png",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "minApp": "0.9.11",
+      "sha256": "deccc119d1adac5bd08960ef02feb3ce9942cd79a53d354dde2177e4c3a8d510"
+    },
+    {
+      "id": "ra-tts",
+      "name": "Edge 朗读 TTS 服务",
+      "author": "wxxxcxx / hjdhnx",
+      "desc": "微软 Edge 朗读 TTS 转发服务（来源 github.com/wxxxcxx/ms-ra-forwarder，fork server/ 核心单文件抽取版，零 node_modules）：微软神经网络音色 318 个（zh-CN-XiaoxiaoNeural 等），提供 /api/text-to-speech 与 /api/ra（旧版兼容）双端点。安装后自动创建「Edge 朗读 TTS」服务（需先装 nodejs 运行时插件，Windows 侧为 nodejs-win），默认端口 38080。启动后 DsPlayer 阅读 → 设置 → 朗读引擎切「网络」并导入音色包，URL 填 http://127.0.0.1:38080/api/text-to-speech?voice=zh-CN-XiaoxiaoNeural&rate={{speakSpeedPct}}&volume=100&pitch=0&text={{speakText}}（voice 可换 /api/voices 列表内任意音色；网络朗读引擎随新版本体提供）。仅供学习参考，请勿商用。",
+      "version": "0.2.0",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/ra-tts-0.2.0.zip",
+      "size": 104835,
+      "md5": "15b0990cd158eb002188a0382b0530b5",
+      "changelog": "v0.2.0：补齐包内版本元信息，修复插件市场识别不到更新的问题。此前包里没有 package.json、server.json 也缺 version 字段，市场侧读不到已装版本（显示「已安装」但版本未知、无法判断是否有新版）。本版新增 ra-tts/package.json（version=0.2.0，main=ra-server.cjs），并在 server.json 补 version/serviceId/healthType 三字段；配合本体 2026-12-02 的 server 更新判定修复（安装时落盘 manifest 副本 `.dsplayer-server.json` + 缺记录回落读 package.json），升级一次后市场即可正常显示版本号与更新提示。功能与 0.1.3 完全一致（无代码改动）。",
+      "tags": [
+        "服务",
+        "朗读"
+      ],
+      "icon": "icons/ra-tts.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "62acdb64370e713c8beac3df0fd568845a4ffb7aa3286b814d3206728ab64fa6"
+    },
+    {
+      "id": "pan-driver",
+      "name": "网盘驱动服务",
+      "author": "hjdhnx",
+      "desc": "DsPlayer 网盘驱动服务 v1.0.1（协议逐家移植自 github.com/z7786/wenxi 文析助手 commit 97d6a05，AGPL-3.0，原许可随包）：夸克 / UC / 阿里 / 百度 / 迅雷 / 123 / 移动 / 天翼 / 光鸭 / 蓝奏 / 联通 / 115 / 城通 / 蓝奏优享 / 微云 / 小飞机 / PikPak 共 17 家的登录、分享链接有效性检测、分享解析与列目录、取播放直链，经本机回环 HTTP（127.0.0.1:5870，令牌鉴权）供本体调用。单文件 bundle 形态（零 node_modules，包体约 0.25MB）；需先装 nodejs 运行时插件（Windows 侧为 nodejs-win）。需 DsPlayer 本体 ≥1.3.10（已接线：网盘管理「网盘账号」登录入口 + Web 源 fm.pan 网盘检测与播放）。凭据只存在本体、随请求下发，服务不落盘任何账号信息；各网盘名称归对应服务商所有，非官方客户端。",
+      "version": "1.0.1",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/pan-driver-1.0.1.zip",
+      "size": 257996,
+      "md5": "78b49927ad4dd95f9e45dc160ba65596",
+      "changelog": "v1.0.1：修复 Android 上服务进程启动后立即退出（exit 0、端口不监听）——入口原以 require.main 判定是否启动，在壳子的 FUSE 引导器加载方式下判断恒假；现改为入口无条件启动（小米真机验证：服务运行、网盘账号分区列出 17 家）。v1.0.0 首版：17 家网盘驱动全部照 wenxi 移植（登录 / 分享检测 / 分享解析 / 取链；口令解析、上传与文件管理类操作未做）。服务无状态，凭据随请求带入、变更随响应带回，由本体保存；令牌启动时写入 filesDir/pan-driver/token。离线用例 343 例全过；真实账号的登录到播放待逐家真机验收。",
+      "tags": [
+        "服务",
+        "网盘"
+      ],
+      "icon": "icons/pan-driver.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "minApp": "1.3.10",
+      "sha256": "f471faeb3c7d483ab252e88f3c3acf363946ddf445f220ccd4c01ea06b1cc0b4"
+    },
+    {
+      "id": "demo-sources",
+      "name": "演示源包",
+      "author": "hjdhnx",
+      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源（js/ 含 cat 生态源与「牛牛视频」——动态筛选示例源：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐，需支持该特性的新版本体）、html 八形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用）/ 怀旧游戏——12 站 jar/NES 老游戏站书签导航（友链摸瓜验活收录，点卡片直达））共 29 个文件；hipy/ 新增「sdcard读写探针」；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
+      "version": "1.2.19",
+      "type": "source",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/demo-sources-1.2.19.zip",
+      "size": 1315416,
+      "md5": "247fa49a95cc136903cdb3bb0756b091",
+      "changelog": "1.2.19：新增 Python 本地源「sdcard读写探针」。打开「运行探针」后才写入、读回并清理独占样本；不联网、不删除既有文件。旧引擎、未授权或可选目录不存在时显示跳过。 1.2.18：新增「快手直播d3」DR3 源（spider/dr3/）——FongMi 新格式实时弹幕示例源：快手直播热门/分区/搜索/详情/多线路播放；play 经 ctx.danmakuUrl 返回弹幕订阅 URL，danmaku(ctx,id,emit) 每 2s POST 拉取 recall 评论区并用 TextDecoder/BigInt/atob（兼容 Uint8Array.fromBase64）解 protobuf CommentFeed 逐条 emit（text/nick/color/size/type，含 ready 握手、失败降级按房间 id 回溯、停止函数清理定时器）；同时演示直播源结构与弹幕订阅完整生命周期；⚠️ 需本体含 drpy3 实时弹幕（danmaku 钩子 + spider:// 订阅）支持的新版本。 1.2.17：新增「dr3能力探针」源（spider/dr3/）——引擎能力实测工具源：分类列《drpy3 源写作指南》章节、条目即函数/对象名，点一下实测 typeof 存在性 + 最小冒烟调用，结果 toast 一行摘要、全量细节打 logcat（搜 [probe]）；含 8·效率基准组（校准式迭代 + 3 轮中位）——新增「长文本编解码往返」用 ~256KB 混合载荷（中文/emoji/ASCII）先校验字符串逐字 + 字节逐字节往返一致、再分编码/解码两段独立计时，并把源包内央视频d3 的 fastBase64 同场对照，回答「哪个 base64 通道最快」；全程零网络依赖，写源怀疑壳子有没有某函数时用它逐个验证。同时与本体 v1.3.x 的「放入 dr3 示例源」种子对齐（种子清单早含本文件、源包此前缺，属漂移）。 1.2.16：配置助手新增「网盘账号」板块——网页快捷配置 Emby / WebDAV / Alist，与实验室「网盘管理」读写同一份数据：账号列表（协议徽标/用户/密码打码/启用态 + 测试·停用·删除）、「推荐网盘」两个实测可用的公开 Emby（emby1.5671234.xyz、emby.fool.im，一键添加即自动连接测试）、手动表单（协议下拉 + 地址/用户/密码/名称）。经新增的 ds.netdisks 桥（list/add/test/toggle/remove 五方法，凭据只写不读——列表只回打码值）驱动，应用后自动同步「网盘」tab。⚠️ 需本体含 ds.netdisks 桥的新版本；旧版本体上该板块降级显示「当前版本不支持」，不影响接口配置主功能。 1.2.15：新增「怀旧游戏」WEB 源——老游戏站书签导航页：收录 12 个 jar/NES 老游戏站（jvgm.cn / java.52emu.cn 两站为主，其余从两站友链顺藤摸瓜逐一验活收录：E简JAVA 档案、J2MECloud 分享站+网盘、Java游戏小站、jvgme、幻蓝小站、怀旧模拟机 NES 在线玩、EKA2L1 塞班模拟在线、老设备导航），按「收藏 / J2ME站 / 模拟器在线玩 / 资料导航」分组，卡片点开直达、单站复制与整表复制地址，手机/PC/深色自适应，改页面内 SITES 常量即可增删书签。1.2.14：新增「牛牛视频」JS 源——动态筛选首个示例源：home 不下发静态筛选，分类第 1 页响应携带 filters（排序/类型/地区/年份/状态五组），进入分类后筛选面板即时出现（需支持「分类筛选动态更新」的新版本体；旧版本体可正常浏览播放，仅无动态面板）。catvod-open 生态源，播放走 getProxy 本地代理通道（m3u8 现签防 403 / 短剧 ClearKey 直出或流式代理解密）。1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
+      "tags": [
+        "本地源",
+        "应用"
+      ],
+      "icon": "icons/demo-sources.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "b924f55ce8936849a216960cd29e99b2d93b735adacd8ba13681fae9e33176fd"
+    },
+    {
+      "id": "web-rules",
+      "name": "Web 规则源包",
+      "author": "hjdhnx",
+      "desc": "本地 Web 源集合包（应用类）：整包按 DsPlayer 目录树解压到 sdcard/dsplayer/spider/html/。含 11 个单文件 Web 源（TG短剧 / 宝宝在线 / 玩偶盘搜[盘] / 网抑[听] / 网页游[游戏] / 苹果音乐[听] / 豆瓣盘搜[听] / 连连看[游戏] / 酷我[听] / 音乐合集[听] / 写源推荐）+ ui/ 目录包源（23 套全源浏览皮肤 + 音乐播放器内嵌页，入口 index.html 为皮肤选择界面）共 37 个文件。目录含 index.html 即自动成源，不需要 .web.json 或 UI.json 清单。注意：皮肤数据由页面直连本机网关 /mcp（list_sites/site_home/site_category/site_search/site_detail），首次进入需粘贴 MCP token（插件页 → 本地网关 → 「复制 Claude 配置 JSON」整段粘入即可）；皮肤页 Vue3/FontAwesome 走 CDN，离线环境为空白。",
+      "version": "1.0.2",
+      "type": "source",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/web-rules-1.0.2.zip",
+      "size": 1446045,
+      "md5": "d9139af1d329cd45ffe8fcfd518418e2",
+      "changelog": "1.0.2：「玩偶盘搜[盘]」更新到优化版 59.0（单文件完整版，432KB → 534KB）——网盘链接有效性检测改走本体 fm.pan.check（需本体 ≥1.3.10 + 网盘驱动服务插件），检测开关与各网盘类型（夸克 / UC / 阿里 / 百度 / 迅雷 / 123 / 115 / 天翼 / 移动 / 光鸭 / PikPak）识别扩充，播放走 fm.pan.play 由本体取直链。\n1.0.1：新增单文件 Web 源「写源推荐」——写源常用工具导航（37 项：在线加解密 / 图片与 CORS 代理 / JS 调试反混淆 / 请求调试 / 托管 CDN），内置代理地址拼接（wsrv 图片代理 + 两个公共 CORS 代理），纯静态页。\n1.0.0：首发——Web 源规则包。10 个单文件 Web 源（短剧 / 盘搜 / 音乐 / 小游戏）+ ui 目录包源（23 套全源浏览皮肤 + 音乐播放器，index.html 选择界面）；spider/html/ 直落位，装完重进点播页自动入库（旧版本体装本包无副作用）；ui 目录包天然成源，无需 UI.json/清单（清单只用于无自有 html 的注入型源）。皮肤依赖本机网关 /mcp 与手贴 MCP token；筛选参数为 drpyS 形态，在 DsPlayer 内静默不生效。",
+      "tags": [
+        "本地源",
+        "Web源",
+        "应用"
+      ],
+      "icon": "icons/web-rules.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "f6c89459efacfab6a481c8e940f024460bcc493018235e26073a4faef74cc0eb"
+    },
+    {
+      "id": "magnet",
+      "name": "磁力播放",
+      "author": "hjdhnx",
+      "desc": "BitTorrent 边下边播插件（纯 so，应用内解压，免系统安装）：安装后详情页磁力集自动展开种子内文件列表，点集即边下边播、可拖动已下载区间；未安装时磁力集仅支持复制链接/IDM+。引擎 anacrolix/torrent v1.53.3（MPL-2.0），支持 arm64-v8a / armeabi-v7a。",
+      "version": "1.0.2",
+      "type": "import",
+      "category": "env",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/magnet-1.0.2.zip",
+      "size": 10046113,
+      "md5": "e01723108d520b1d52ab8f0167939081",
+      "changelog": "1.0.2：plugin.json 追加 format:2 双字段块（artifacts.native/provides/platforms，PLUGIN-MODEL-V2 §4.2）——旧字段原样保留，旧版宿主照常安装，落盘布局不变（plugins/magnet/libmagnet.so）。1.0.1：状态行进度真实化——首块等待期提前挂任务句柄，dm_stats 在起播等待期即可回报 progress/下载速率/节点数（此前恒 0%，壳子 P1 状态行形同虚设）；真机 Sintel 冷起播状态行实测「磁力 1% · 457 KB/s · 6 节点」。1.0.0：首发。详情期磁力→种子文件列表（元数据 30s 上限，详情 8s 提前放弃保留原集）；播放期本机 HTTP 流（Range/206，边下边播，seek 已下载区间）；停止删媒体留 .torrent；单任务串行；未装插件不可播（明错 + 市场安装入口）；独狼 pomo 磁力集验收通过后发布。",
+      "tags": [
+        "磁力",
+        "播放"
+      ],
+      "icon": "icons/magnet.png",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "sha256": "418082dfd454aeee1231de03e36b4be055ecd534b6a4793da23e3d4125b0221e"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg 软解",
+      "author": "hjdhnx",
+      "desc": "Exo 内核的 FFmpeg 音视频软解兜底（FongMi media3 fork 版 decoder_ffmpeg：libffmpegJNI + FFmpeg 9.0）：AC3/EAC3/DTS 全家/TrueHD/Atmos 音轨、AV1/AVS2/AVS3/Dolby Vision 视频等硬解不支持的格式自动回落软解，硬解支持仍走硬解。安装后播放自动生效，可在插件页停用。需本体 v0.6.2+（media3 切换 fork 版后生效），apk 直装。",
+      "version": "1.0.2",
+      "type": "apk",
+      "size": 13025897,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/ffmpeg-1.0.2.apk",
+      "icon": "icons/ffmpeg.png",
+      "tags": [
+        "解码"
+      ],
+      "md5": "3090df5f17641ff30d0f35e59fb51a2d",
+      "category": "env",
+      "changelog": "1.0.2 修复软解画面纯色闪烁（Flutter SurfaceProducer 尺寸协商，需搭配最新本体 debug 包）；1.0.1 补载 libc++_shared.so 修复加载失败；1.0.0 首版。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "b0f93ae7d2cc2b32f9f8742b0a907c5cac5e2af98b53bd222d13743ae13caedc"
+    },
+    {
+      "id": "jar",
+      "name": "JAR 爬虫引擎",
+      "author": "hjdhnx",
+      "desc": "执行 TVBox 生态的 jar 爬虫源（接口配置顶层 spider 指向 jar、站点 api 形如 csp_类名）：插件在应用进程内用 DexClassLoader 加载用户 jar（在线下载或本地包 file://），首页/分类/详情/搜索/播放六方法由桥反射执行，播放代理经本地网关处理。dex 载体 zip，应用内一键直装（不跳系统安装器）。1.1.0 起内置 zxing/sardine/slf4j/quickjs 依赖（含各 ABI so），支持二维码登录、WebDAV、源内 JS；支持本地配置包与加固 CAT/wexguard jar。",
+      "version": "1.2.0",
+      "type": "import",
+      "size": 3855644,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/jar-1.2.0.zip",
+      "icon": "icons/jar.png",
+      "tags": [
+        "引擎",
+        "源"
+      ],
+      "md5": "944e447b98727e9d27167cf41b4af7d6",
+      "category": "env",
+      "minApp": "1.1.6",
+      "abis": [],
+      "changelog": "v1.2.0：plugin.json 追加 format:2 双字段块（artifacts.dex/provides/platforms，PLUGIN-MODEL-V2 §4.1）——旧字段原样保留，旧版宿主照常安装，落盘布局不变（plugins/jar/）。v1.1.0：P1 依赖全部移入插件（zxing 二维码/sardine WebDAV/slf4j/quickjs），zip 携带 lib/<abi>/quickjs so，本体守住 <20MB；宿主 DexClassLoader 支持任意段 classes*.dex，安装链把 so 按宿主 ABI 落到 plugins/jar/libs/。修复 release 加固 jar 因宿主 R8 裁掉 okhttp/okio/gson 导致的 NoClassDefFoundError（需本体 1.1.6 keep）。v1.0.1：本地 jar 源包 + 加固 CAT jar + 桥反射。v1.0.0：首版六方法桥 + 下载缓存 + 一键直装。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "6cf7bd729b7ce9cd6d9e8d6894fc8cd7010d4e17c2dd2518ae4d815deaa07a5c"
+    },
+    {
+      "id": "catlib",
+      "name": "catLib 引擎库包",
+      "author": "hjdhnx",
+      "desc": "qjs 引擎 assets:// 库目录协议的库文件（应用类源码包）：cat 生态源 import 'assets://js/lib/<file>' 的库目录分发（cat.js/cheerio/crypto-js/mod/sortName/similarity/http/spider 共 8 文件，上游 hjdhnx/drpy-node spider/catLib）。安装后落 sdcard/dsplayer/catLib/，qjs 引擎自动识别 assets:// 导入并实时加载，装完即生效无需重启。不打进 APK/插件包（零壳子体积），需新版 DsPlayer 本体（60377e6 起）配合。",
+      "version": "1.0.1",
+      "type": "source",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/catlib-1.0.1.zip",
+      "size": 303660,
+      "md5": "230bb916281be3e351a263c93cda9ba8",
+      "changelog": "1.0.1：修复打包脚本 zip 条目多带 payload/ 前缀（1.0.0 安装后库文件落 sdplayer/payload/catLib/，引擎只认 sdplayer/catLib/，新装用户 crypto 报缺失）；1.0.0：首发——qjs 引擎 assets:// 库目录协议配套库包（cat 生态 catLib 8 文件），源 import assets://js/lib/<file> 由引擎映射到 dsplayer/catLib/<file> 实时加载；bytecode 缓存自动生效。",
+      "tags": [
+        "引擎库",
+        "应用"
+      ],
+      "icon": "icons/catlib.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "dfd9c64872676e30a02adca1c933e113948b008d84db53e93d80a9d6d8b56076"
+    },
+    {
+      "id": "aigw",
+      "name": "AI 聚合网关",
+      "author": "custom",
+      "desc": "本地 AI 聚合网关（独立桌面应用）：在本机监听端口，把多家 AI 服务聚合成 OpenAI 兼容 API，DsPlayer AI 助手（agent 插件）或局域网内其他应用填入其接口地址即可使用；前台服务保活，锁屏后客户端仍能调用。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "2.2.0",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "app",
+      "pkg": "dev.aigw.app",
+      "size": 1608166,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/aigw-2.2.0.apk",
+      "icon": "icons/aigw.png",
+      "tags": [
+        "AI",
+        "应用"
+      ],
+      "md5": "c114127a9c0798fcf313e739f238a5e4",
+      "changelog": "首录：AI 聚合网关 2.2.0（versionCode 121，包名 dev.aigw.app）。本地 OpenAI 兼容聚合网关，SPECIAL_USE FGS 后台保活。全 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），包体 1.6MB 走 packages/ 常规分发。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "a5ed2e0a2ad7c1ae52697b8a2d8076265b0a1d5ae801f07198ef84327365a16a"
+    },
+    {
+      "id": "zhipu-gw",
+      "name": "智谱清言网关",
+      "author": "custom",
+      "desc": "智谱清言本地网关（独立桌面应用）：在本机监听端口并转发请求到智谱清言，把智谱清言能力以 OpenAI 兼容 API 暴露给局域网内应用（DsPlayer AI 助手等）。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.5.10",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "app",
+      "pkg": "dev.agentmore2api",
+      "size": 190022,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/zhipu-gw-1.5.10.apk",
+      "icon": "icons/zhipu-gw.png",
+      "tags": [
+        "AI",
+        "应用"
+      ],
+      "md5": "ee30d8a1ffce5bd87666f4c57dd278be",
+      "changelog": "首录：智谱清言网关 1.5.10（versionCode 17，包名 dev.agentmore2api）。本地 OpenAI 兼容网关：本机监听端口并转发请求到智谱清言。包体 0.2MB 走 packages/ 常规分发。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "962158f5c99164b44f4636702fb9231f804e92ad8f1561fb2e9c755ea8d35e62"
+    },
+    {
+      "id": "go-music-dl",
+      "name": "Go Music DL 音乐下载",
+      "author": "guohuiyuan",
+      "desc": "音乐搜索、试听和下载服务（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：默认参数 web --port 37777 --no-browser，启动后浏览器访问 http://127.0.0.1:37777 搜索/试听/下载音乐；健康检查 /music/healthz，内置国内 DNS 白名单修复 Android 环境 DNS 解析。上游 github.com/guohuiyuan/go-music-dl。",
+      "version": "1.1.10",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "size": 12378845,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/go-music-dl-1.1.10.zip",
+      "icon": "icons/go-music-dl.png",
+      "tags": [
+        "音乐",
+        "服务"
+      ],
+      "md5": "46304a23768ae13ff6a9d5f24f8f060f",
+      "changelog": "v1.1.10：同步上游 v1.1.10 arm64 发行版（linux_arm64.tar.gz 内的 music-dl 二进制逐字节一致，sha256 b15fb86e…；市场侧重打包仅改版本号与二进制名 music-dl-android）。CLI 仍为 web --port 37777 --no-browser，健康检查 /music/healthz（新版文档确认 /healthz 挂在 /music 基路径下）。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "ef277d4bf8a2d6c2a04500eda73c90711459939b3fd04b95df513603e9767a89"
+    },
+    {
+      "id": "OpenList",
+      "name": "OpenList 网盘服务",
+      "author": "OpenListTeam",
+      "desc": "OpenList 网盘挂载服务（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：监听 0.0.0.0:5244，数据目录 /storage/emulated/0/dsplayer/server/openlist；默认账号 admin / 密码 123456（首次登录后请及时修改）。启动后浏览器访问 http://<设备IP>:5244 管理与挂载网盘。上游 github.com/OpenListTeam/OpenList，本包内置国内 DNS 白名单修复 Android 环境 Go 程序 DNS 解析异常。",
+      "version": "1.3.0",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "size": 48252153,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/OpenList-1.3.0.zip",
+      "icon": "icons/openlist.png",
+      "tags": [
+        "网盘",
+        "服务"
+      ],
+      "md5": "6be482dbf1fb48f7a7146410e87d7805",
+      "changelog": "首录 1.3.0（打包版本号，引擎为 OpenList 官方 arm64 发行版）：二进制 144MB（zip 48.2MB，低于 50MB Release 阈值）走 packages/ 常规分发；env 注入 CNB2API_DNS 国内 DNS 白名单修复 Android 环境 Go 程序 DNS 解析异常。默认账号 admin/123456。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "a141b0326d86b9d6220f6c8e663e5176fdd8b37ee73560f84a4776e5847a1860"
+    },
+    {
+      "id": "frp",
+      "name": "frp 内网穿透客户端",
+      "author": "fatedier",
+      "desc": "fatedier/frp 客户端 frpc v0.72.1（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：把本机或局域网服务通过 frps 服务器穿透到公网访问，典型搭配 DsPlayer 内的 OpenList 网盘、洛雪同步等服务。内置 Android DNS 修复（net.DefaultResolver 公共 DNS 直连回退，juku-lite/guoapi 同款真机验证方案）与配置模板自动生成——首次启动在 /sdcard/dsplayer/server/frpc/frpc.toml 生成带注释模板，改完 serverAddr/auth.token 后热重载或重启服务；管理面板 http://127.0.0.1:7400（admin/admin，精简版：重载/状态），/healthz 兼作服务健康检查。上游 github.com/fatedier/frp。",
+      "version": "0.72.1",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "size": 3963973,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/frp-0.72.1.zip",
+      "icon": "icons/frp.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "md5": "205b4eb176c72a82813c6522215da187",
+      "changelog": "v0.72.1：同步上游 frpc v0.72.1（官方 tag tarball 源码构建，GOOS=linux/arm64 静态编译 + UPX 压至 3.96MB）；patches 注入保持不变（公共 DNS 直连、配置模板自动生成、精简管理面板）；同源 Windows 产物冒烟通过（模板生成 + /healthz 200 + /api/status 200）。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "c84bb692145eec6bec1a987f9c0d1bb1ae4d6ecc622a04a9e00310dca6d8a53e"
+    },
+    {
+      "id": "filebrowser",
+      "name": "FileBrowser 文件管理器",
+      "author": "filebrowser",
+      "desc": "filebrowser 网页文件管理器（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：启动后浏览器访问 http://<设备IP>:8080 即可浏览/上传/下载/编辑设备文件（根目录 /storage/emulated/0），电视盒子装它就能用电脑/手机管理盒子文件。默认账号 admin / 密码 admin，默认中文界面（构建期注入 quick setup 默认 locale=zh-cn 补丁）；登录后「设置 → 个人资料」可改密码与切换其它语言。数据库随插件目录存放（Android 11+ 的 sdcard 是 FUSE 文件系统，不支持 bbolt 所需的 mmap，实测报 function not implemented）；可在 /storage/emulated/0/dsplayer/server/filebrowser/ 放 .filebrowser.toml 自定义配置。若目录显示为空，请在插件页授予「所有文件访问」存储权限。上游 github.com/filebrowser/filebrowser（项目 2026-09-01 已归档，v2.63.23 为最终版；本包 2.63.25 = 上游末版 + 中文默认补丁 + UPX 体积压缩）。",
+      "version": "2.63.25",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "size": 11018779,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/filebrowser-2.63.25.zip",
+      "icon": "icons/filebrowser.png",
+      "tags": [
+        "文件",
+        "服务"
+      ],
+      "md5": "c8b6c1410509a95775871a8427be2192",
+      "changelog": "2.63.25 体积优化（本包 10.5MB，上版 13.9MB，省 24%）：构建链补上 UPX --best --lzma 极致压缩（与仓库其它插件统一的三件套 -trimpath + -s -w + UPX），二进制本体 33MB → 10.5MB。功能与上版完全一致（同源码、同中文默认补丁、同 version 标记 2.63.23-dsplayer1），仅体积变化。真机验证：CM311（armeabi-v7a/Android 9）压缩后二进制可直接执行、服务起后 8080 监听正常、/health 返回 200、登录 JWT 中 locale=zh-cn。⚠️ 更新前请先停止插件（运行中覆盖安装报 Text file busy/ETXTBSY）。",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "9aad37aaf7f9828a7bdee4d94b1bb4345c52e8983c81ac291b1be7b622364aee"
+    },
+    {
+      "id": "filebrowser-arm32",
+      "name": "FileBrowser 文件管理器（32 位设备）",
+      "author": "filebrowser",
+      "desc": "filebrowser 网页文件管理器的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视盒子使用——64 位设备请装「FileBrowser 文件管理器」。Go 单文件二进制（runtime=binary 以子进程方式由宿主拉起）：启动后浏览器访问 http://<设备IP>:8080 即可浏览/上传/下载/编辑设备文件（根目录 /storage/emulated/0），电视盒子装它就能用电脑/手机管理盒子文件。默认账号 admin / 密码 admin，默认中文界面（构建期注入 quick setup 默认 locale=zh-cn 补丁）；登录后「设置 → 个人资料」可改密码与切换其它语言。配置数据库随插件目录存放（Android 11+ 的 sdcard 是 FUSE 文件系统，不支持 bbolt 所需的 mmap，实测报 function not implemented）；可在 /storage/emulated/0/dsplayer/server/filebrowser/ 放 .filebrowser.toml 自定义配置。若目录显示为空，请在插件页授予「所有文件访问」存储权限。上游 github.com/filebrowser/filebrowser（项目 2026-09-01 已归档，v2.63.23 为最终版；本包 2.63.25 = 上游末版 + 中文默认补丁 + UPX 体积压缩）。",
+      "version": "2.63.25",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "size": 10907101,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/filebrowser-arm32-2.63.25.zip",
+      "icon": "icons/filebrowser.png",
+      "tags": [
+        "文件",
+        "服务"
+      ],
+      "md5": "146e4db4fda0dd57567e4c634cbc6543",
+      "changelog": "2.63.25 体积优化（本包 10.4MB，上版 14.2MB，省 27%）：与 64 位包同款——构建链补上 UPX --best --lzma（-trimpath + -s -w + UPX 三件套），二进制 35MB → 10.4MB。功能与上版完全一致，仅体积变化。本版在 CM311（armeabi-v7a/Android 9，即该包的目标设备）真机验证：压缩后二进制直接执行成功、服务 8080 监听、health 200、登录 locale=zh-cn。⚠️ 更新前请先停止插件（ETXTBSY）。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "sha256": "5efe7892dd836467e8c19cf50a8772d466af71956d4aa4d2a416547883c12c12"
+    },
+    {
+      "id": "clash-meta",
+      "name": "Clash Meta 代理内核",
+      "author": "MetaCubeX",
+      "desc": "MetaCubeX/mihomo v1.19.35 代理内核（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：提供本地 HTTP/SOCKS 混合代理端口（127.0.0.1:7890）与完整 RESTful 控制接口，支持 VMess / VLESS / Shadowsocks / Trojan / Hysteria / TUIC / Snell 等协议，内置规则分流、DNS 与远程订阅 provider。内置 metacubexd 网页面板（插件启动即解压到插件私有目录，浏览器开 http://127.0.0.1:9090/ui 即可导入订阅、切节点、看连接与日志）；GeoIP / GeoSite 数据已随包内置，首启不联网下载；首次启动在 /storage/emulated/0/dsplayer/server/clash-meta/config.yaml 生成带注释模板，直接编辑该文件后到插件页停止→启动即生效。注意：本插件只提供本地代理端口，DsPlayer 本体的网络请求不会自动走它——需要在支持代理设置的 App / 浏览器里填 127.0.0.1:7890；无 root 设备不使用 TUN 全局模式（该能力需系统安装型 App）。上游 github.com/MetaCubeX/mihomo（GPL-3.0，对应源码与修改说明见包内 SOURCE-NOTICE.txt）。",
+      "version": "1.19.35",
+      "type": "import",
+      "category": "app",
+      "subCategory": "resource",
+      "size": 19206930,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/clash-meta-1.19.35.zip",
+      "icon": "icons/clash-meta.png",
+      "tags": [
+        "网络",
+        "服务",
+        "代理"
+      ],
+      "md5": "a30c63a45f781bc51db28183b79fb15f",
+      "changelog": "v1.19.35：同步 mihomo v1.19.35（官方 tag 源码构建，GOOS=android GOARCH=arm64 CGO_ENABLED=0 纯静态 + -trimpath/-s -w + UPX，19.2MB）；dsplayer 单点补丁（私有 home / sdcard 配置 / 内嵌 metacubexd 面板与 GeoIP+GeoSite）原样注入；同源 Windows 产物冒烟通过（配置生成 / 面板解压 / /version 200）。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ],
+      "sha256": "af17c72ce69ae494a3a57f2299ffb00ee5cd92a0f780541d41ffe646818fab74"
+    },
+    {
+      "id": "iptv-service",
+      "name": "iPTV 直播源管理服务",
+      "author": "akiralereal",
+      "desc": "自托管 IPTV 直播源聚合与分发服务（来源 github.com/akiralereal/iptv v5.23.0，GPL-3.0，源码与修改说明见包内 SOURCE-NOTICE.txt）。聚合 80+ 抓取模块（央卫视/省市县台/咪咕/海外/广播）+ 自定义订阅，统一输出 m3u / txt / XMLTV 节目单，自带 Web 管理台与网页播放器。本版为单文件 bundle 形态（零 node_modules），图片重压（台标 18MB→3.2MB、品牌图 1.7MB→0.1MB），并裁掉上游自带的三条运营教程短片（订阅里不再有「公告」分组）。⚠️ 首次启动需抓取全部频道并生成节目单，约 1~2 分钟；此期间打开管理台会提示「正在首次抓取电视频道，请稍后刷新」（HTTP 503），抓取完成后自动恢复，不是故障。安装后自动创建「iPTV 直播源管理」服务并自启（需先装 nodejs 运行时插件）；稳定后管理台 http://127.0.0.1:1905/admin 、播放器订阅填 http://127.0.0.1:1905/interface.m3u 、节目单填 http://127.0.0.1:1905/playback.xml 。默认游客模式（咪咕 540p），管理台填免费账号可 720p。数据写入 server/node/iptv-data（覆盖更新不丢）。网页抓取类频道需自行装 puppeteer + Chromium，本包已裁剪。",
+      "version": "1.2.0",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/iptv-1.2.0.zip",
+      "size": 5813973,
+      "md5": "696563c99c67e32303a03804f6c41d81",
+      "changelog": "v1.2.0：上游 5.4.1 → 5.23.0（跨 19 个 minor，新增/重写大量抓取模块、EPG 与播放器能力）。重新 bundle（esbuild 2.2MB，零 node_modules）+ 打包适配补齐：puppeteer 懒加载、公告短片裁剪、首轮抓取 503 友好提示三项补丁重放；5.23.0 新增播放器页沙箱 Worker（utils/playerPageSandboxWorker.js 随包铺放）与虎牙 remux.py / 央视频 cast 多文件等散装资源补齐白名单；台标重压 18→3.2MB；隔离冒烟通过（/admin 200、/player 200、首轮抓取后 /interface.m3u 425KB 与 /playback.xml 7.3MB 均 200）。",
+      "tags": [
+        "服务",
+        "直播",
+        "EPG"
+      ],
+      "icon": "icons/iptv2.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "sha256": "449475db8ae29b61900df6aafcb933caa2b35bc396b05ad0c62fb04144185864"
+    },
+    {
+      "id": "musick-api",
+      "name": "MusicK音乐",
+      "author": "JmwPower",
+      "desc": "本地音乐聚合服务端 v1.0.0（music_api-main：聚合酷我/酷狗/QQ/网易云/咪咕/汽水六源的榜单、歌单、搜索、歌词。",
+      "version": "1.0.0",
+      "type": "server",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/music_api-main.zip",
+      "size": 2045291,
+      "md5": "1fc6ac7913a14593bb6b548269b1dbe4",
+      "changelog": "v1.0.0：5566 根路径直开音乐 Web 页；六源并发聚合搜索；随机歌单推荐。",
+      "tags": [
+        "服务",
+        "应用"
+      ],
+      "icon": "icons/musick.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "77931e6c65ded634eb969d25e874465ef0c9cca04f57f469cbd822e137a9116a"
+    },
+    {
+      "id": "musick-source",
+      "name": "MusicK音乐配套源",
+      "author": "JmwPower",
+      "desc": "MusicK音乐后台配套源:六平台分类(排行榜/歌单)、六源并发聚合搜索、随机歌单推荐、播放带歌词、多线路自动换源。需先安装「MusicK音乐后台」。",
+      "version": "1.2.1",
+      "type": "source",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/musick-source.zip",
+      "size": 4531,
+      "md5": "7b3b1e036c3ce0f98927427741849d4c",
+      "changelog": "v1.2.0:多播放线路自动换源，后端返回多个候选链接时前端以数组形式交付播放器，起播失败自动切换下一条。",
+      "tags": [
+        "本地源",
+        "应用"
+      ],
+      "icon": "icons/musick.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "869538b0d8132b66d7f5d7c6a6fa6cc00515b86f42fafb5f9560a0c2e4e92a66"
+    },
+    {
+      "id": "duoju-ting",
+      "name": "多聚听书",
+      "author": "JmwPower",
+      "desc": "多聚听书后端服务",
+      "version": "1.9.3",
+      "type": "import",
+      "size": 3352353,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/duoju-ting.zip",
+      "icon": "icons/duojuting.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.9.3：后台续播——注册 MediaSession 保活防杀进程，退后台被挂起自动续播。",
+      "md5": "ea9d43e0d26f41060ca0edcb9545fbec",
+      "category": "env",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "fd36f5f594b389c4b29c76b416757a80987483baede9ec8ff30b4ce22e1e2109"
+    },
+    {
+      "id": "duoju-ting-source",
+      "name": "多聚听书配套源",
+      "author": "JmwPower",
+      "desc": "多聚听书 ds 规则",
+      "version": "1.9.1",
+      "type": "source",
+      "size": 3767,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/duoju-ting-source.zip",
+      "icon": "icons/duojuting.png",
+      "tags": [
+        "规则",
+        "听书"
+      ],
+      "changelog": "修复 searchUrl 为空导致的搜索无结果。",
+      "md5": "450b0d5f3b9c4f4b92726adab55adcbd",
+      "category": "app",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "4666a6619c4737b12a7cb718ae464920d5246d52e6fd3d1c569a1c291bcd2989"
+    },
+    {
+      "id": "duojupan",
+      "name": "多聚网盘",
+      "author": "JmwPower",
+      "desc": "多聚网盘后台：夸克/UC/百度网盘登录管理与分享播放，豆瓣分类与盘搜聚合 API，供盘搜规则调用。安卓端。",
+      "version": "1.6.1",
+      "type": "import",
+      "size": 9531455,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/duojupan-1.6.1.zip",
+      "icon": "icons/duoju.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.6.1：追剧栏精简为只显示「看到第几集」，移除追更刷新。",
+      "md5": "96a9ba8e7364ed3f110c8e0b70800dc5",
+      "category": "env",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "5d3aae32c83d10acf78354ce13975c8b76d384e9590d48479907051e8bd7abc4"
+    },
+    {
+      "id": "douban-pansou",
+      "name": "豆瓣盘搜",
+      "author": "JmwPower",
+      "desc": "多聚网盘配套源，豆瓣影视聚合盘搜规则：豆瓣分类/搜索聚合夸克/UC/百度网盘资源，封面与详细资料推送到原生播放页。需先安装「多聚网盘」。",
+      "version": "1.1.1",
+      "type": "source",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/douban-pansou-1.1.1.zip",
+      "size": 13817,
+      "md5": "a94bf035597bf13c2bd3787884cabbf6",
+      "changelog": "v1.1.1：追剧栏只显示看到第几集。",
+      "tags": [
+        "本地源",
+        "规则"
+      ],
+      "icon": "icons/duoju.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "de1476fed57bd52c9d984d8c6b932b68f2e647da0db22105dcf4b1eb761228ef"
+    },
+    {
+      "id": "my-home",
+      "name": "炫彩主页web源",
+      "author": "JmwPower",
+      "desc": "稻壳适配多风格炫彩主页,安装后web源选ui即可,ui来自LZ",
+      "version": "1.0.15",
+      "type": "source",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/my-home-1.0.15.zip",
+      "size": 352655,
+      "md5": "ad14fa89ffe27c6dffb0105f49dcedbf",
+      "changelog": "更新音乐介入可行性测试,ui样式丑自行探索优化",
+      "tags": [
+        "本地源",
+        "主页"
+      ],
+      "icon": "icons/demo-sources.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "307e9c0dc6b9157e6012cfd95ee3c0a623f29451def911528b7f7a7b4348d6ab"
+    },
+    {
+      "id": "hgdj",
+      "name": "红果短剧",
+      "author": "JmwPower",
+      "desc": "红果短剧单源后端，免登录。默认端口 2599",
+      "version": "1.6.1",
+      "type": "import",
+      "size": 6474737,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/hgdj.zip",
+      "icon": "icons/duoju.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "优化播放速率，添加系列剧列表",
+      "md5": "28ce7e0eedc8dda72ee74d2ae048b5fe",
+      "category": "env",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "963073a699f16f64e14c48054790b9a62757ac84dc73b02ced3c15b14ded95ea"
+    },
+    {
+      "id": "tgdrama",
+      "name": "TG短剧库",
+      "author": "JmwPower",
+      "desc": "Telegram 短剧媒体库：自动采集、多清晰度、CDN 分发播放、边播边落盘、限流倒计时恢复。安卓端后台服务。",
+      "version": "1.48.2",
+      "type": "import",
+      "size": 9779816,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/tgdrama-1.48.2.zip",
+      "icon": "icons/duoju.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.48.2：排行榜新增搜索与推荐；剧名清洗增强（广告词过滤、成人片识别、可信度评估、繁简互转）；播放预取与流缓存并行下载优化；TG 客户端限流守护与预热；存储搜索/复核/去重与维护。",
+      "md5": "52cc5f0cd7042f31705d00ccfe1fe1ae",
+      "category": "env",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "92e4627204e8a98596b4367f65432fcf2734573de49f43f8fb5fe75a74f4ae7d"
+    },
+    {
+      "id": "chinaciv",
+      "name": "文明中国",
+      "author": "chinaciv",
+      "desc": "文明中国：Canvas 六边形互动地图，344 面城市旗帜，地形、铁路、港口、机场、资源与奇观都画在上面；点城市看人口、GDP、三产，顶栏搜城市与省份，手机端可捏合缩放/拖动/双击放大。安卓端后台服务。",
+      "version": "1.1.0",
+      "type": "import",
+      "size": 3647701,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/chinaciv-1.1.0.zip",
+      "icon": "icons/chinaciv.png",
+      "tags": [
+        "地图",
+        "工具"
+      ],
+      "changelog": "v1.1.0：只保留互动地图，去掉 1.0.0 的图库。",
+      "md5": "dc82e4970339a27e3d0aaa396ba7442d",
+      "category": "env",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "0433a782f85e605f40bacc2ff27df36cae19e34e64385fef6e9d5a1d0d0894ff"
+    },
+    {
+      "id": "huangli",
+      "name": "老黄历",
+      "author": "huangli",
+      "desc": "老黄历·汉字时钟：汉字时钟首页、今日宜忌/值神/冲煞/四柱八字、二十四节气与七十二候、月历与择吉，全部本地推算、无外部请求。安卓端后台服务。",
+      "version": "1.3.7",
+      "type": "import",
+      "size": 2595554,
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/huangli-1.3.7.zip",
+      "icon": "icons/huangli.png",
+      "tags": [
+        "黄历",
+        "工具"
+      ],
+      "changelog": "v1.3.7：宜忌等第按《协纪辨方书》卷九至卷十一移植物化（等第 0–5、四策略、遇德），吉神 23 / 凶煞 40 扩充，月历按等第标大吉/吉，诸事皆忌日只滤大事，择吉与当日页口径统一。",
+      "md5": "e022ec377fb12c2c94c243b52a85928c",
+      "category": "env",
+      "platforms": [
+        "android"
+      ],
+      "sha256": "db88fb23f428377a7810b979ab217cfbda84e0107c94b5454774e2cf177ec039"
+    },
+    {
+      "id": "tgdrama-source",
+      "name": "TG短剧库配套源",
+      "author": "JmwPower",
+      "desc": "TG短剧库 Web 规则源：Telegram 短剧媒体库播放界面。需先安装「TG短剧库」后台服务。",
+      "version": "1.0.0",
+      "type": "source",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/tgdrama-source.zip",
+      "size": 48523,
+      "md5": "cc3ee84fc5646a526813660ac9c1d726",
+      "changelog": "v1.0.0：TG短剧库 Web 规则源，对接本地后台服务播放。",
+      "tags": [
+        "本地源",
+        "短剧"
+      ],
+      "icon": "icons/duoju.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "31f4298e2403ac553ea16ccc5fb41a7ca1cbbf69d9431b5ac0cf83defc81f50b"
+    },
+    {
+      "id": "djnode",
+      "name": "多聚聚合-node版",
+      "author": "JmwPower",
+      "desc": "多聚聚合 Node.js 版（duoju-super-node）：短剧/漫画/音乐/听书聚合服务，默认端口 5689。",
+      "version": "1.0.0",
+      "type": "server",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/djnode-1.0.0.zip",
+      "size": 5270926,
+      "md5": "43efecc93fa3ff369e16c602a6563753",
+      "changelog": "v1.0.0：多聚聚合服务端 Node.js 版，集成短剧/漫画/音乐/听书聚合，端口 5689。",
+      "tags": [
+        "服务",
+        "聚合"
+      ],
+      "icon": "icons/duoju.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "3a11e35159860c1a615d4317a75c48f3a0cbb93c44415b066c7591acba50247e"
+    },
+    {
+      "id": "legado-node",
+      "name": "阅读源·Node聚合",
+      "author": "江湖",
+      "desc": "3101 个乐读书源聚合成一套 T3/T4 接口，规则引擎带 JS 运行时 + XPath + JSONPath（js:/@js、java.ajax、Jsoup、模板变量都支持）。分类只留有频道页的源并按真实体检结果排序，分页按真实条数返回，全源搜索有总预算、慢源自动沉底，新增 /diag?t=下标 单源诊断。自带管理面板（浏览内容 / 源管理 / 源仓库三页签，仓库一键导入、批量体检、启用停用）、/legado_html.json 给「阅读」直接导入、/sub 订阅、/novel 正文接口，默认端口 13000，无第三方依赖。需先安装 nodejs 运行时插件。",
+      "version": "3.0.0",
+      "type": "server",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/legado-node-3.0.0.zip",
+      "size": 3835570,
+      "md5": "c8cf8b00cfe2100fd246b9ec32ab1e72",
+      "changelog": "v3.0.0：换新内核（JS 运行时 / XPath / JSONPath），3000+ 书源全部随包带上；修掉客户端筛选参数被当频道抓导致整页空、假 999 页、java.getElements 重复包装报错、体检结果按下标错位；分类剔除只能搜索的源并按体检排序，搜索加总预算与失败拉黑，新增 /diag 单源诊断与 /health-report 体检报告；管理面板（源管理 / 源仓库）保留。",
+      "tags": [
+        "服务",
+        "书源",
+        "聚合"
+      ],
+      "icon": "icons/legado.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "eed817b9c6cd56c344f70b8a273630f5c6f0aed5a8c980334ffc86df93a6f79a"
+    },
+    {
+      "id": "legado-node-source",
+      "name": "阅读源·Node聚合配套源",
+      "author": "江湖",
+      "desc": "配合「阅读源·Node聚合」服务使用的 py 书源（hipy 引擎）：一个源看全部乐读书源，分类=书源、书=条目、正文按 novel:// 交付，数据全部走本机 Node 服务（默认 http://127.0.0.1:13000）。需先安装同市场的服务包，服务没起来时源不可用。文件名带 [书] 标签（TVBox 壳子据此归入阅读类）。",
+      "version": "1.1.0",
+      "type": "source",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/legado-node-source-1.1.0.zip",
+      "size": 7774,
+      "md5": "d36849aaf75840c67f4d2d3ddaeb0328",
+      "changelog": "v1.1.0：跟随服务端 v3 重写——搜索改用正确的 ac=list（以前靠 fallthrough 偶然能跑）、extend 只放行频道地址、首页分类并发探测；新增 only_working（只显示体检通过的书源）、search_only、max_ep、mode=webview/direct 等 ext 选项。",
+      "tags": [
+        "书源",
+        "阅读",
+        "配套"
+      ],
+      "icon": "icons/legado.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "3534c538cb1bf2805bd206668ba0a97ccf7199c98abd26064c26c37ac974ba4b"
+    },
+    {
+      "id": "legado-shelf-library",
+      "name": "书架 · 图书馆",
+      "author": "JmwPower",
+      "desc": "只有书架与 Z-Library 图书馆，电子书由服务端直接下载落盘并入库。",
+      "version": "1.2.3",
+      "type": "server",
+      "category": "app",
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/legado-shelf-library-1.2.3.zip",
+      "size": 11381887,
+      "md5": "e8bb268f467b5f5888aa8c4c1d419dd7",
+      "changelog": "v1.2.3：修复壳子预取后面两章导致阅读进度记成「实际章节 + 2」（与原版一致，同一本书 2.5 秒内的连续取章只记第一次）。",
+      "tags": [
+        "服务",
+        "书架",
+        "图书馆"
+      ],
+      "icon": "icons/shelf-library.png",
+      "platforms": [
+        "android",
+        "win32"
+      ],
+      "sha256": "492f0bc4238ffc2a0c92056d4d9386e85926b688c4d9674c8b2386b5ffeb1e77"
+    },
+    {
+      "id": "org.vodplus.mihomo",
+      "name": "Mihomo",
+      "author": "影视＋",
+      "desc": "管理订阅和代理组，按应用范围或设备 VPN 转发流量。",
+      "version": "1.5.0",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.vodplus.mihomo-1.5.0.vpm",
+      "size": 21945775,
+      "md5": "0f327408a7b8a0c293e8f7330e54e2da",
+      "sha256": "664e83258125c03153e0bb7204d77e39e570940e51d0450cb224f85855ab6659"
+    },
+    {
+      "id": "org.local.ktv",
+      "name": "唱KTV",
+      "author": "",
+      "desc": "唱KTV 模块",
+      "version": "1.8",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.local.ktv-1.8.vpm",
+      "size": 155797,
+      "md5": "a8fe947f3b90597e4a50cca947cd6b96",
+      "sha256": "4c0a5eef730c12f944669389a292e74ca8cb6589d2a5aeda8f65227410855656"
+    },
+    {
+      "id": "org.jmwpower.musick",
+      "name": "MusicK",
+      "author": "",
+      "desc": "MusicK 音乐模块",
+      "version": "0.3.2",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.jmwpower.musick-0.3.2.vpm",
+      "size": 5254882,
+      "md5": "66053b8bf5c1dbe6b2a401538a8197b8",
+      "sha256": "eccede3eeae1a65a762d80654b64c2705415069927fd8b70bb625f4737dc39e5"
+    },
+    {
+      "id": "org.jmwpower.juduoxing",
+      "name": "聚多星",
+      "author": "",
+      "desc": "聚多星影视模块",
+      "version": "0.7.3",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.jmwpower.juduoxing-0.7.3.vpm",
+      "size": 5067552,
+      "md5": "a546cc437f2e2fbe9266fb56a49f193c",
+      "sha256": "0aed3fbbbea3a68ca972b6e438ce9fe820601e871fbe7e158b22310a21f59376"
+    },
+    {
+      "id": "juduoxing-ds",
+      "name": "聚多星 DS",
+      "author": "",
+      "desc": "聚多星 DS 服务包",
+      "version": "0.7.3",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/juduoxing-ds-0.7.3.zip",
+      "size": 5038967,
+      "md5": "4b4dbe78f948c6aeefb8d1364973feac",
+      "sha256": "b172523b6f8747ba0cf6560f02bfcfa56a945ea87cbf007376df239b21d2cc0f"
+    },
+    {
+      "id": "org.local.drengine",
+      "name": "dr引擎",
+      "author": "",
+      "desc": "dr 引擎模块",
+      "version": "1.7.7",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.local.drengine-1.7.7.vpm",
+      "size": 1208759,
+      "md5": "6a79db9b2e1d9d50df3673ee6ab5cc4d",
+      "sha256": "a16fd3088ad579b23d73225febf013ad647b16adbe8a59a5fcec6eb584f335bc"
+    },
+    {
+      "id": "org.local.catengine",
+      "name": "猫源引擎",
+      "author": "",
+      "desc": "猫源引擎模块",
+      "version": "1.1.0",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.local.catengine-1.1.0.vpm",
+      "size": 15928328,
+      "md5": "87eccd9f896286bf061c4e394bb63724",
+      "sha256": "aff9768fc7b4e966cd5bde0ebcaf7c93a2295158e5d408678714de3a94d012bd"
+    },
+    {
+      "id": "org.lei.laodong",
+      "name": "劳动光荣",
+      "author": "",
+      "desc": "劳动光荣模块",
+      "version": "1.0",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.lei.laodong-1.0.vpm",
+      "size": 18515101,
+      "md5": "67fd68aa2d5ef78204f1c5188af59c5e",
+      "sha256": "1974c8db9fb45353bda9a70c606d39455fad4f1465efcb4e85b4d2b1ebaf5839"
+    },
+    {
+      "id": "hentai-node",
+      "name": "hentai-node",
+      "author": "",
+      "desc": "hentai node 服务包",
+      "version": "7.60",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/hentai-node-7.60.zip",
+      "size": 989755,
+      "md5": "f7855e44f6b717e3f5592ac1be50668e",
+      "sha256": "2333fc6389df87ac48de03477613646c2f2dbfb06a58d210bd57ad2e0750c022"
+    },
+    {
+      "id": "wanyuan",
+      "name": "wanyuan",
+      "author": "",
+      "desc": "wanyuan 服务包",
+      "version": "",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/wanyuan-1.zip",
+      "size": 6835492,
+      "md5": "1ba4654aa3c04fbc1399251c5808b0fd",
+      "sha256": "efc470c835b7f7f3134bc2ffbd40b0852064dd1e12ccd454fb23be8abb4910e9"
+    }
+  ]
+}
