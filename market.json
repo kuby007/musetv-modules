@@ -757,7 +757,7 @@
       "sha256": "449475db8ae29b61900df6aafcb933caa2b35bc396b05ad0c62fb04144185864"
     },
     {
-      "id": "musick-api",
+      "id": "music-api",
       "name": "MusicK音乐",
       "author": "JmwPower",
       "desc": "本地音乐聚合服务端 v1.0.0（music_api-main：聚合酷我/酷狗/QQ/网易云/咪咕/汽水六源的榜单、歌单、搜索、歌词。",
