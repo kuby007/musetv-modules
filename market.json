@@ -1,7 +1,7 @@
 {
   "name": "MuseTV 模块市场",
   "desc": "实验室与插件模块默认市场（转存镜像）",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "plugins": [
     {
       "id": "mediaProxy",
