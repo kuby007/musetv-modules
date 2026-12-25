@@ -1313,6 +1313,23 @@
       "md5": "f95c405839463e552c04c7e46819a7e8",
       "sha256": "7e8eb2c30517bc1687629a5a7b9c88fbee42a22f44ef4d6501aee6ebfde04439",
       "icon": "icons/liquidglassmusic.png"
+    },
+    {
+      "id": "com.fongmi.android.oktv.music",
+      "name": "音乐",
+      "author": "MuseTV",
+      "desc": "MuseTV 自有音乐模块：首页与声场播放界面，播放列表和音源由详情页提供，歌词与图片由模块呈现。独立发布签名，与第三方音乐插件同机共存、互不覆盖。",
+      "version": "1.0.0",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/com.fongmi.android.oktv.music-1.0.0.vpm",
+      "size": 15934,
+      "md5": "f203214857e23db71cfdae095b4df9d8",
+      "sha256": "4c9c9180ff1244867f71ffc304fba0e99f00c57fc9b7acbf62f16af656c46638",
+      "icon": "icons/oktv-music.png"
     }
   ]
 }
