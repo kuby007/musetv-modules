@@ -1,7 +1,7 @@
 {
   "name": "MuseTV 模块市场",
   "desc": "实验室与插件模块默认市场（转存镜像）",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1158,16 +1158,32 @@
       "name": "MusicK",
       "author": "",
       "desc": "MusicK 音乐模块",
-      "version": "0.3.2",
+      "version": "0.3.64",
       "type": "import",
       "category": "app",
       "platforms": [
         "android"
       ],
-      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.jmwpower.musick-0.3.2.vpm",
-      "size": 5254882,
-      "md5": "66053b8bf5c1dbe6b2a401538a8197b8",
-      "sha256": "eccede3eeae1a65a762d80654b64c2705415069927fd8b70bb625f4737dc39e5"
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.jmwpower.musick-0.3.64.vpm",
+      "size": 5458448,
+      "md5": "b87e8aa846a459c8a840a577c00bfd93",
+      "sha256": "b8ec181daec6abed4f901c2b38540a189a9b3d24174926aeb00b6749499692f6"
+    },
+    {
+      "id": "org.jmwpower.duojudrama",
+      "name": "多聚短剧",
+      "author": "",
+      "desc": "多聚短剧模块",
+      "version": "0.1.2",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/org.jmwpower.duojudrama-0.1.2.vpm",
+      "size": 5089734,
+      "md5": "c7719e270e6ee6256c2d06b36805c3a2",
+      "sha256": "9b83167d7ac5ac7186e1b35cdd26db32d4c828b41a043c0ce7f68c5f3311b689"
     },
     {
       "id": "org.jmwpower.juduoxing",
