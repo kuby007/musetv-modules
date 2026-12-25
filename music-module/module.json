@@ -1,0 +1,16 @@
+{
+  "id": "com.fongmi.android.oktv.music",
+  "name": "音乐",
+  "description": "MuseTV 自有音乐模块：首页与声场播放界面，播放列表和音源由详情页提供，歌词与图片由模块呈现。",
+  "developer": "MuseTV",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "sdk": 11,
+  "minSdk": 26,
+  "kind": "ui",
+  "categories": ["handler"],
+  "entry": "com.fongmi.android.oktv.music.MusicModule",
+  "desktopRoute": "home",
+  "icon": "assets/module-icon.png",
+  "handlers": [{"id": "nowplaying", "route": "home?openPlayer=1", "types": ["music"], "engine": "music"}]
+}

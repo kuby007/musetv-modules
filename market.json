@@ -1296,6 +1296,23 @@
       "size": 6835492,
       "md5": "1ba4654aa3c04fbc1399251c5808b0fd",
       "sha256": "efc470c835b7f7f3134bc2ffbd40b0852064dd1e12ccd454fb23be8abb4910e9"
+    },
+    {
+      "id": "com.blanktimeline.liquidglassmusic",
+      "name": "镜汐music",
+      "author": "空白的時間線",
+      "desc": "液态玻璃音乐播放器：本地曲库、咪咕/B站与导入脚本源、全屏歌词、伴唱K歌。原包原签名分发。",
+      "version": "0.7.282",
+      "type": "import",
+      "category": "app",
+      "platforms": [
+        "android"
+      ],
+      "url": "https://github.com/kuby007/musetv-modules/releases/download/modules-v1/com.blanktimeline.liquidglassmusic-0.7.282.vpm",
+      "size": 805355,
+      "md5": "f95c405839463e552c04c7e46819a7e8",
+      "sha256": "7e8eb2c30517bc1687629a5a7b9c88fbee42a22f44ef4d6501aee6ebfde04439",
+      "icon": "icons/liquidglassmusic.png"
     }
   ]
 }

@@ -1,0 +1,15 @@
+// 宿主内联构建与独立仓库共用同一份编译契约，绝不打包宿主 API。
+// 由实际加载的脚本定位 SDK，兼容 starter/ 与 examples/<工程>/ 两种深度。
+ext.moduleSdkHome = rootProject.findProject(':module-sdk')?.projectDir ?:
+        file(findProperty('moduleSdk') ?: buildscript.sourceFile.parentFile.parentFile)
+dependencies {
+    if (rootProject.findProject(':module-sdk') != null) {
+        compileOnly project(':module-sdk')
+        compileOnly project(':catvod')
+    } else {
+        compileOnly files(new File(moduleSdkHome, 'dist/module-sdk.jar'), new File(moduleSdkHome, 'dist/spider-api.jar'))
+    }
+    compileOnly 'com.google.code.gson:gson:2.13.2'
+    compileOnly 'com.squareup.okhttp3:okhttp:5.3.2'
+    compileOnly 'com.google.android.material:material:1.13.0'
+}

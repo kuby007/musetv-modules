@@ -1,0 +1,84 @@
+// 示例模块在构建时绘制 256 像素图标，图片和其他资产一起进入签名清单。
+import java.awt.*
+import java.awt.geom.*
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+def name = project.ext.sampleArt.toString()
+def iconDir = layout.buildDirectory.dir('generated/sampleIcon')
+def draw = tasks.register('drawSampleIcon') {
+    inputs.property('sampleArt', name)
+    outputs.dir(iconDir)
+    doLast {
+        def palette = [
+            music: [0x237f87,0x093946], pdf: [0xc95546,0x72283f],
+            naifei: [0x331425,0x0d1018], reviews: [0x238874,0x074733],
+            fonts: [0x5748ab,0x26204d], wenkai: [0xfff6dd,0xe9cf9f], mediakit: [0x17667e,0x102242]
+        ][name]
+        def image = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB)
+        def g = image.createGraphics()
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+        g.setPaint(new GradientPaint(15f,0f,new Color(palette[0]),228f,245f,new Color(palette[1])))
+        g.fillRoundRect(4,4,248,248,62,62)
+        def color = { int n -> g.setColor(new Color(n)) }
+        def line = { int thickness, int x, int y, int x2, int y2 ->
+            g.setStroke(new BasicStroke((float)thickness, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND))
+            g.drawLine(x,y,x2,y2)
+        }
+        def poly = { pts ->
+            def shape = new Path2D.Double()
+            shape.moveTo(pts[0],pts[1])
+            for(int i=2; i<pts.size(); i+=2) shape.lineTo(pts[i],pts[i+1])
+            shape.closePath()
+            g.fill(shape)
+        }
+        color(0xfdfbf5)
+        if (name == 'music') {
+            poly([94,78,188,53,188,82,94,107])
+            line(12,100,92,100,174); line(12,182,75,182,151)
+            g.fillOval(55,152,51,43); g.fillOval(137,130,51,43)
+        } else if (name == 'pdf') {
+            g.fillRoundRect(64,44,128,168,16,16)
+            color(0x922f39)
+            line(10,89,120,164,120); line(10,89,144,164,144); line(10,89,168,136,168)
+            poly([137,43,169,43,169,98,153,84,137,98])
+        } else if (name == 'naifei') {
+            color(0xfc3549)
+            poly([69,46,145,46,120,83,104,83,104,170,69,204])
+            color(0xff716c)
+            poly([119,90,194,131,119,177])
+            color(0xfff2ed)
+            poly([111,196,176,159,176,196])
+        } else if (name == 'reviews') {
+            g.fillRoundRect(49,62,158,116,30,30)
+            poly([82,165,125,165,82,202])
+            color(0x176852)
+            line(13,84,101,170,101)
+            line(13,84,135,130,135)
+            color(0xffcc69)
+            g.fillOval(161,139,37,37)
+        } else if (name == 'mediakit') {
+            color(0x75cbe7)
+            line(12,84,57,170,57)
+            line(12,68,83,186,83)
+            color(0xeffaff)
+            g.fillRoundRect(48,105,160,100,22,22)
+            color(0x155978)
+            poly([111,126,111,184,157,155])
+        } else {
+            color(name == 'wenkai' ? 0x392f24 : 0xf8f2ff)
+            line(17,54,189,107,64)
+            line(17,107,64,157,189)
+            line(15,76,148,139,148)
+            color(name == 'wenkai' ? 0xb13029 : 0xfac868)
+            line(12,160,112,205,112)
+            line(12,183,112,183,188)
+        }
+        g.dispose()
+        def output = iconDir.get().file('module-icon.png').asFile
+        output.parentFile.mkdirs()
+        ImageIO.write(image,'png',output)
+    }
+}
+android.sourceSets.main.assets.srcDir(files(iconDir).builtBy(draw))
+tasks.named('preBuild').configure { dependsOn draw }

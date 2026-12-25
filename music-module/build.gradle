@@ -1,0 +1,11 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'com.fongmi.android.oktv.music'
+    compileSdk 36
+    defaultConfig { minSdk 26 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+ext.moduleAbi = 'any'
+def sdk = file(findProperty('moduleSdk') ?: '../vodplus-sdk')
+apply from: new File(sdk, 'tools/host-api.gradle')
+apply from: new File(sdk, 'tools/module-package.gradle')

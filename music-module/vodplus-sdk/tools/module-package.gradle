@@ -1,0 +1,111 @@
+// 独立构建与宿主构建共用 VPM 文件名和发布者，内置目录只收指定的成品。
+// 独立仓库与宿主中的 Project 身份不同，避免复用 AGP 增量合并状态。
+def inHost = rootProject.findProject(':module-sdk') != null
+if (inHost) layout.buildDirectory.set(file('build/host'))
+def moduleName = project.name.replaceFirst(/^(?:(?:module|vodplus)-)+/, '')
+if (!(moduleName ==~ /[A-Za-z0-9][A-Za-z0-9._-]*/))
+    throw new GradleException("模块工程名不适合用作文件名：${project.name}")
+
+// 官方模块在独立运行 Gradle 时也从同一工作区读取签名。导出的示例使用作者自己的密钥。
+def extensionsDir = projectDir.parentFile
+def publisherFile = new File(extensionsDir, 'publisher.json')
+def official = inHost || publisherFile.isFile() || new File(extensionsDir, '../app/src/mobile/AndroidManifest.xml').isFile()
+def signingOverride = providers.gradleProperty('moduleSigningDir').orNull
+def defaultKeys = official ? new File(extensionsDir, '.keys') : file('.keys')
+def signingDir = signingOverride ? rootProject.file(signingOverride) : defaultKeys
+def generateKey = !official && !signingOverride
+configurations { modulePackTools }
+dependencies {
+    modulePackTools 'com.google.code.gson:gson:2.13.2'
+    modulePackTools 'com.android.tools:desugar_jdk_libs_configuration:2.1.5'
+}
+
+afterEvaluate {
+    def sdkHome = project.findProperty('moduleSdkHome') ?: rootProject.findProject(':module-sdk')?.projectDir ?:
+            file(findProperty('moduleSdk') ?: buildscript.sourceFile.parentFile.parentFile)
+    // 宿主导出的技能包只含 JAR 和版本表，源码仓库仍可直接运行打包工具。
+    def binary = new File(sdkHome, 'tools/module-pack.jar').isFile()
+    def versionFile = new File(sdkHome, binary ? 'dist/sdk.properties' : 'src/main/java/com/fongmi/vodplus/module/ModuleEntry.java')
+    def packer = new File(sdkHome, binary ? 'tools/module-pack.jar' : 'tools/ModulePack.java')
+    android.libraryVariants.all { variant ->
+        if (variant.buildType.name != 'release') return
+        def abi = project.findProperty('moduleAbi') ?: variant.productFlavors.find { it.dimension == 'abi' }.name.replace('arm64_v8a', 'arm64-v8a').replace('armeabi_v7a', 'armeabi-v7a')
+        def runtime = configurations.getByName("${variant.name}RuntimeClasspath")
+        // 含 JNI 与运行时资源的模块可为每个 ABI 提供单独的、带构建任务依赖的归档。
+        def extras = project.files()
+        if (project.hasProperty('moduleExtraArtifacts')) extras.from(project.moduleExtraArtifacts)
+        if (project.ext.has('moduleVariantArtifacts')) extras.from(project.ext.moduleVariantArtifacts.call(variant))
+        def filename = "vodplus-${moduleName}-${abi}.vpm"
+        def destination = layout.buildDirectory.file("outputs/modules/${filename}")
+        def bundle = tasks.register("bundle${variant.name.capitalize()}Vpm") {
+            dependsOn variant.packageLibraryProvider
+            def api = project.findProperty('moduleApiClasspath')
+            if (api != null) {
+                if (inHost) dependsOn ':module-sdk:exportSdk'
+                inputs.file(api)
+            }
+            dependsOn extras.buildDependencies
+            inputs.property('abi', abi)
+            inputs.property('filename', filename)
+            inputs.property('generateKey', generateKey)
+            if (official) inputs.file(publisherFile)
+            // 密钥变化也会使打包任务失效。首次创建仅适用于工作区外的独立作者。
+            inputs.files(new File(signingDir, 'module.pub'), new File(signingDir, 'module.pk8'))
+            inputs.file(file('module.json'))
+            inputs.files(versionFile, packer)
+            inputs.files(extras)
+            inputs.files(runtime)
+            inputs.files(variant.packageLibraryProvider)
+            outputs.file(destination)
+            doLast {
+                def versions = versionFile.getText('UTF-8')
+                def currentSdk = (versions =~ /API_VERSION\s*=\s*(\d+)/)[0][1].toInteger()
+                def minimumSdk = (versions =~ /MIN_SUPPORTED_VERSION\s*=\s*(\d+)/)[0][1].toInteger()
+                def descriptor = new groovy.json.JsonSlurper().parse(file('module.json'))
+                if (!(descriptor.sdk in minimumSdk..currentSdk)) {
+                    throw new GradleException("module.json 的 sdk 必须在 ${minimumSdk}–${currentSdk} 范围内")
+                }
+                def target = destination.get().asFile
+                target.parentFile.mkdirs()
+                def archives = [variant.packageLibraryProvider.get().archiveFile.get().asFile]
+                archives.addAll(runtime.files.findAll { it.name.endsWith('.jar') || it.name.endsWith('.aar') })
+                archives.addAll(extras.files)
+                def configFile = new File(temporaryDir, 'desugar.json')
+                def desugar = configurations.findByName('coreLibraryDesugaring')
+                if (desugar != null && !desugar.dependencies.empty) {
+                    def archive = configurations.modulePackTools.resolve().find { it.name.startsWith('desugar_jdk_libs_configuration') }
+                    if (archive != null) {
+                        def entry = zipTree(archive).matching { include 'META-INF/desugar/d8/desugar.json' }.singleFile
+                        configFile.text = entry.getText('UTF-8')
+                    }
+                }
+                def javaExe = new File(System.getProperty('java.home'), System.getProperty('os.name').startsWith('Windows') ? 'bin/java.exe' : 'bin/java')
+                def d8Class = project.plugins.getPlugin('com.android.library').getClass().classLoader.loadClass('com.android.tools.r8.D8')
+                def d8 = new File(d8Class.protectionDomain.codeSource.location.toURI())
+                project.exec {
+                    def apiArgs = api == null ? [] : ['-Dvodplus.moduleApi=' + api.absolutePath]
+                    def tools = configurations.modulePackTools.asPath + (binary ? File.pathSeparator + packer.absolutePath : '')
+                    commandLine([javaExe, '-Dfile.encoding=UTF-8', *apiArgs, '--class-path', tools,
+                            binary ? 'ModulePack' : packer, file('module.json'), target, abi,
+                            android.bootClasspath[0], d8, signingDir, configFile.isFile() ? configFile : '-',
+                            official ? publisherFile : '-', generateKey, *archives])
+                }
+            }
+        }
+        tasks.register("stage${variant.name.capitalize()}BuiltinVpm", Copy) {
+            from(bundle)
+            into(rootProject.file('app/src/main/modules'))
+        }
+        if (inHost) {
+            // 全量发布也刷新各模块对外的交付目录，避免用户误取上一次独立构建的包。
+            def publish = tasks.register("publish${variant.name.capitalize()}Vpm", Copy) {
+                from(bundle)
+                into(file('build/outputs/modules'))
+            }
+            rootProject.tasks.named('bundleAllVpm', Copy).configure {
+                dependsOn publish
+                from(bundle)
+            }
+        }
+    }
+}

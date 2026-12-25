@@ -1,0 +1,80 @@
+name: build-music-module
+
+# MuseTV 自有音乐模块（com.fongmi.android.oktv.music）签名 .vpm 构建。
+# 签名私钥只经仓库 Secret 注入 runner 临时目录，永不进仓库；
+# 私钥离线副本由发布者保管（本地 .keys/），换钥会被宿主同 ID 发布者校验拦截。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'music-module/**'
+      - '.github/workflows/build-music-module.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-music-module
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK platform 36
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Restore signing keys from secrets
+        env:
+          PK8_B64: ${{ secrets.MUSIC_MODULE_PK8_B64 }}
+          PUB_B64: ${{ secrets.MUSIC_MODULE_PUB_B64 }}
+        run: |
+          if [ -z "$PK8_B64" ] || [ -z "$PUB_B64" ]; then
+            echo "::error::signing secrets MUSIC_MODULE_PK8_B64 / MUSIC_MODULE_PUB_B64 missing"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/music-keys"
+          printf '%s' "$PK8_B64" | base64 -d > "$RUNNER_TEMP/music-keys/module.pk8"
+          printf '%s' "$PUB_B64" | base64 -d > "$RUNNER_TEMP/music-keys/module.pub"
+          chmod 600 "$RUNNER_TEMP/music-keys/module.pk8"
+          echo "publisher pub sha256: $(sha256sum "$RUNNER_TEMP/music-keys/module.pub" | cut -d' ' -f1)"
+
+      - name: Build signed VPM
+        run: |
+          java -classpath music-module/vodplus-sdk/dist/wrapper/gradle-wrapper.jar \
+            org.gradle.wrapper.GradleWrapperMain -p music-module bundleReleaseVpm \
+            -PmoduleSdk="$PWD/music-module/vodplus-sdk" \
+            -PmoduleSigningDir="$RUNNER_TEMP/music-keys" \
+            --no-daemon
+
+      - name: Rename, hash and publish to modules-v1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('music-module/module.json'))['version'])")
+          SRC=$(find music-module/build/outputs/modules -name '*.vpm' | head -1)
+          test -n "$SRC"
+          OUT="com.fongmi.android.oktv.music-${VERSION}.vpm"
+          cp "$SRC" "$OUT"
+          {
+            echo "### $OUT"
+            echo "- size: $(stat -c%s "$OUT")"
+            echo "- md5: $(md5sum "$OUT" | cut -d' ' -f1)"
+            echo "- sha256: $(sha256sum "$OUT" | cut -d' ' -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          gh release upload modules-v1 "$OUT" --repo "$GITHUB_REPOSITORY" --clobber
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oktv-music-vpm
+          path: com.fongmi.android.oktv.music-*.vpm
